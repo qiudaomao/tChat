@@ -1,0 +1,23 @@
+# tChat 配置文件示例
+# 默认路径：
+#   macOS: ~/Library/Application Support/tchat/config.toml 或 ~/.config/tchat/config.toml
+#   Linux: ~/.config/tchat/config.toml
+# 也可通过环境变量覆盖：TCHAT_BASE_URL / OPENAI_BASE_URL、TCHAT_API_KEY / OPENAI_API_KEY、TCHAT_MODEL / OPENAI_MODEL
+
+base_url = "https://api.openai.com/v1"
+api_key = "sk-your-api-key-here"
+# model 留空即可，启动后点击顶部 [▾ Select Model] 自动从 /models 拉取并选择
+model = ""
+system_prompt = "You are a helpful, concise AI assistant. Use available tools when up-to-date information or web content is needed."
+temperature = 0.7
+
+# 主题: "auto" (默认，通过 OSC 11 / 系统外观自动识别终端明暗) | "light" | "dark"
+theme = "auto"
+
+# Phase 3: 工具调用配置
+tools_enabled = true
+require_tool_approval = false
+# 支持: "duckduckgo" (默认免 Key) | "tavily" | "brave" | "searxng"
+search_provider = "duckduckgo"
+# 当使用 tavily / brave 时填 API Key；使用 searxng 时填服务地址 (如 http://localhost:8080)
+search_api_key = ""
